@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEE — Pilot • B1 Engineer • Dev • Consultant • Realtor</title>
+  <meta name="description" content="Lee | Pilot, B1 Aeronautical Engineer, Web Developer, Consultant, International Business Relator, Realtor" />
+
+  <!-- Favicon (external) -->
+  <link rel="icon" href="https://t4.ftcdn.net/jpg/04/87/30/47/360_F_487304779_BRF0UNfn5ZsqfEOfleq9E3O8I8ZKMNDG.jpg" type="image/png">
+  <meta name="theme-color" content="#0a0b0d" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0a0b0d;
+      --bg-elev: #0f1116;
+      --fg: #f1f5f9;
+      --muted:#9aa4b2;
+      --gold:#D4AF37; /* primary gold */
+      --gold-2:#b9922a; /* hover/deeper */
+      --outline: rgba(212,175,55,0.35);
+      --card: rgba(255,255,255,0.03);
+      --shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--fg); background: radial-gradient(1200px 700px at 70% -10%, rgba(212,175,55,.08), transparent 60%),
+               radial-gradient(900px 600px at -10% 20%, rgba(255,255,255,.04), transparent 55%),
+               linear-gradient(180deg, #0a0b0d 0%, #0c0d12 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x:hidden;
+    }
+
+    /* Cursor glow */
+    .cursor-glow{position:fixed; inset:0; pointer-events:none; z-index:0;}
+    .cursor-glow::before{
+      content:""; position:absolute; width:40vmax; height:40vmax; border-radius:50%;
+      background: radial-gradient(circle, rgba(212,175,55,.15) 0%, rgba(212,175,55,0) 60%);
+      transform: translate(-50%,-50%);
+      filter: blur(40px);
+    }
+
+    /* Header / Nav */
+    header{
+      position:sticky; top:0; z-index:10;
+      background: rgba(10,11,13,.7); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      padding:14px clamp(16px, 5vw, 64px);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--fg)}
+    .brand-mark{width:42px; height:42px; border-radius:14px; background:linear-gradient(145deg, rgba(212,175,55,.28), rgba(212,175,55,.08)); border:1px solid var(--outline); display:grid; place-items:center; box-shadow:var(--shadow); overflow:hidden}
+    .brand-mark img{width:100%; height:100%; object-fit:cover}
+
+    .links{display:flex; align-items:center; gap:22px}
+    .links a{color:var(--fg); text-decoration:none; opacity:.85}
+    .links a:hover{opacity:1; color:var(--gold)}
+
+    /* Hamburger */
+    .hamburger{display:none; width:36px; height:28px; position:relative; cursor:pointer}
+    .hamburger span{position:absolute; left:0; right:0; height:2px; background:var(--fg); border-radius:2px; transition: transform .3s ease, opacity .2s ease}
+    .hamburger span:nth-child(1){top:4px}
+    .hamburger span:nth-child(2){top:13px}
+    .hamburger span:nth-child(3){top:22px}
+    .hamburger.active span:nth-child(1){transform: translateY(9px) rotate(45deg)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform: translateY(-9px) rotate(-45deg)}
+
+    .mobile-panel{display:none; position:absolute; right:16px; top:58px; background:#0e1015; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px; box-shadow:var(--shadow)}
+    .mobile-panel a{display:block; padding:10px 12px; color:var(--fg); text-decoration:none; border-radius:10px}
+    .mobile-panel a:hover{background:rgba(255,255,255,.04); color:var(--gold)}
+
+    @media (max-width: 880px){
+      .links{display:none}
+      .hamburger{display:block}
+    }
+
+    /* Hero */
+    .hero{
+      position:relative; z-index:1; padding: clamp(36px, 7vw, 96px) clamp(16px, 6vw, 72px) 72px;
+      display:grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px);
+      align-items:center;
+    }
+    @media (max-width: 980px){ .hero{grid-template-columns:1fr; padding-top:36px} }
+
+    .title{font-family: "Playfair Display", serif; font-size: clamp(40px, 7.6vw, 92px); line-height:1.02; letter-spacing:.5px; margin:0 0 10px;}
+    .kicker{display:inline-block; font-weight:700; letter-spacing:.12em; color:var(--gold); text-transform:uppercase; font-size:12px; opacity:.9}
+    .roles{font-size: clamp(14px, 2.2vw, 18px); color:var(--muted)}
+
+    .cta-row{display:flex; gap:14px; margin-top:22px; flex-wrap:wrap}
+    .btn{position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:14px; text-decoration:none; color:#0a0b0d; font-weight:800; letter-spacing:.02em; background:linear-gradient(180deg, var(--gold), #e8c85c); box-shadow: 0 12px 30px rgba(212,175,55,.25); border:1px solid rgba(0,0,0,.3)}
+    .btn:hover{transform: translateY(-1px); box-shadow:0 18px 44px rgba(212,175,55,.38)}
+    .btn.ghost{background:transparent; color:var(--fg); border:1px solid var(--outline); box-shadow:var(--shadow)}
+    .btn.ghost:hover{border-color:var(--gold); color:var(--gold)}
+
+    .hero-card{background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius:22px; padding:22px; box-shadow:var(--shadow); backdrop-filter: blur(6px); transform-style: preserve-3d;}
+    .hero-card .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0)); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:16px}
+    .stat b{color:var(--gold)}
+
+    /* Section base */
+    section{position:relative; z-index:1; padding: 64px clamp(16px, 6vw, 72px)}
+    .section-title{font-family:"Playfair Display", serif; font-size: clamp(26px,4vw,42px); margin:0 0 18px}
+    .sub{color:var(--muted); max-width:920px}
+
+    /* Services */
+    .cards{display:grid; grid-template-columns: repeat(4, 1fr); gap:18px}
+    @media (max-width:1100px){ .cards{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width:640px){ .cards{grid-template-columns: 1fr} }
+    .card{position:relative; background:linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)); border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:22px; min-height:150px; box-shadow:var(--shadow); overflow:hidden; transition:transform .35s ease, border-color .35s ease}
+    .card:hover{transform: translateY(-6px); border-color:var(--gold)}
+    .card h3{margin:4px 0 6px}
+    .card p{margin:0; color:var(--muted)}
+    .card .icon{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(145deg, rgba(212,175,55,.28), rgba(212,175,55,.08)); border:1px solid var(--outline); margin-bottom:10px}
+
+    /* Portfolio gallery */
+    .gallery{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    @media (max-width:1000px){ .gallery{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width:620px){ .gallery{grid-template-columns:1fr} }
+    .shot{aspect-ratio: 16/10; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.06); background: #111; position:relative; box-shadow:var(--shadow)}
+    .shot img{width:100%; height:100%; object-fit: cover; filter: saturate(.9) contrast(1.06)}
+    .shot::after{content:"Open"; position:absolute; right:10px; bottom:10px; font-size:12px; padding:6px 9px; border-radius:10px; color:#0b0c0f; background:var(--gold)}
+    .shot a{position:absolute; inset:0}
+
+    /* Inline content images (NOT backgrounds, per your request) */
+    .content-img{width:100%; max-width:980px; border-radius:16px; border:1px solid rgba(255,255,255,.06); box-shadow:var(--shadow)}
+
+    /* Floating companies ring */
+    .float-wrap{position:relative; height:280px; margin-top:22px}
+    .float-layer{position:absolute; inset:0; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35));}
+    .float-icon{position:absolute; width:72px; height:72px; border-radius:18px; display:grid; place-items:center; color:var(--fg); text-decoration:none; border:1px solid var(--outline); background:linear-gradient(145deg, rgba(212,175,55,.18), rgba(212,175,55,.06)); transition: transform .4s ease, box-shadow .3s ease, border-color .3s ease; overflow:hidden}
+    .float-icon:hover{transform: translateY(-8px) scale(1.04); border-color: var(--gold); box-shadow: 0 16px 34px rgba(212,175,55,.25)}
+    .float-icon small{position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); font-size:12px; color:var(--muted)}
+    .float-icon img{width:100%; height:100%; object-fit:cover; border-radius:inherit}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:1.2fr .8fr; gap:24px}
+    @media (max-width:900px){ .contact{grid-template-columns:1fr} }
+    .card.form{padding:0}
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+
+    footer{padding:28px clamp(16px, 6vw, 72px); color:var(--muted); border-top:1px solid rgba(255,255,255,.06); background:#0a0b0d}
+
+    /* Accent outline shine */
+    .shine{position:relative}
+    .shine::before{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(90deg, transparent, rgba(212,175,55,.14), transparent); transform:translateX(-120%);}
+    .shine:hover::before{animation: shine 1s ease}
+    @keyframes shine{to{transform:translateX(120%)}}
+
+    /* Simple tilt */
+    .tilt{transform-style:preserve-3d}
+
+    /* Utility */
+    .muted{color:var(--muted)}
+    .spacer{height:10px}
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Brand image (logo) -->
+          <img alt="LEE logo" src="https://static.vecteezy.com/system/resources/thumbnails/022/482/073/small_2x/lee-letter-logo-design-in-illustration-logo-calligraphy-designs-for-logo-poster-invitation-etc-vector.jpg"/>
+        </span>
+        <div>
+          <div style="font-weight:900; letter-spacing:.06em">LEE</div>
+          <small class="muted">Pilot • B1 Engineer • Dev • Consultant • Realtor</small>
+        </div>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#companies">Companies</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-panel" id="mobileMenu" role="menu">
+        <a role="menuitem" href="#services">Services</a>
+        <a role="menuitem" href="#portfolio">Portfolio</a>
+        <a role="menuitem" href="#companies">Companies</a>
+        <a role="menuitem" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="tilt">
+        <span class="kicker">GLOBAL • MULTI-DISCIPLINARY</span>
+        <h1 class="title">Building in Aviation, Tech, Business & Real Estate.</h1>
+        <p class="roles">Pilot (B1 Aeronautical Engineer) • Web Developer & Coder • Consultant • International Business Relator • Realtor</p>
+        <div class="cta-row">
+          <a class="btn shine" href="mailto:leemessi63@gmail.com?subject=Work%20with%20Lee&body=Hi%20Lee%2C%20I%27d%20like%20to%20hire%20you%20for%20...">Work With Me</a>
+          <a class="btn ghost" href="#portfolio">Explore My Ventures</a>
+        </div>
+      </div>
+      <div class="hero-card tilt">
+        <div class="grid">
+          <div class="stat"><b>10+</b> cross‑industry builds</div>
+          <div class="stat"><b>Global</b> consulting reach</div>
+          <div class="stat"><b>Full‑stack</b> web dev</div>
+          <div class="stat"><b>Aviation</b> maintenance & ops</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="muted" style="font-size:12px">Dark luxury aesthetic • Hover animations • Ambient gold hue</div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="section-title">Services</h2>
+      <p class="sub">I merge aviation precision with software speed and business sense. Pick what you need — or bundle for end‑to‑end execution.</p>
+      <div class="cards">
+        <article class="card tilt">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.5 21l-1-4-4-2 9-9 5 5-9 9z"/><path d="M13.5 6.5l4 4"/></svg>
+          </div>
+          <h3>Aviation</h3>
+          <p>Pilot support • B1 engineering • maintenance planning • ops advisory.</p>
+        </article>
+        <article class="card tilt">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 16h8"/></svg>
+          </div>
+          <h3>Web Development</h3>
+          <p>Modern, fast, animated sites & apps • UX • integrations • launch.</p>
+        </article>
+        <article class="card tilt">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v8l4 2"/></svg>
+          </div>
+          <h3>Consulting</h3>
+          <p>Go‑to‑market, brand systems, growth loops, ops playbooks.</p>
+        </article>
+        <article class="card tilt">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h3>Real Estate</h3>
+          <p>Realtor services • acquisition screens • branding for luxury listings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio (all your photos live here) -->
+    <section id="portfolio">
+      <h2 class="section-title">Portfolio & Case Studies</h2>
+      <p class="sub">Selected builds and ventures. Swap the gallery shots with your real screenshots whenever you’re ready.</p>
+      <div class="gallery">
+        <figure class="shot"><img alt="AirLee" src="https://images.pexels.com/photos/1010079/pexels-photo-1010079.jpeg"/><a href="#" aria-label="Open"></a></figure>
+        <figure class="shot"><img alt="LeeTube" src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=1600"/><a href="#"></a></figure>
+        <figure class="shot"><img alt="TycoonPay" src="https://images.pexels.com/photos/4968391/pexels-photo-4968391.jpeg?auto=compress&cs=tinysrgb&w=1600"/><a href="#"></a></figure>
+        <!-- Your requested photos placed here (not used as backgrounds) -->
+        <figure class="shot"><img alt="Professional workspace" src="https://images.pexels.com/photos/912050/pexels-photo-912050.jpeg"/><a href="#"></a></figure>
+        <figure class="shot"><img alt="Project showcase" src="https://images.pexels.com/photos/4158/apple-iphone-smartphone-desk.jpg"/><a href="#"></a></figure>
+      </div>
+    </section>
+
+    <!-- Companies floating icons -->
+    <section id="companies">
+      <h2 class="section-title">Companies</h2>
+      <p class="sub">Your brands orbit the personal brand. Hover to feel the lift. Click to visit.</p>
+      <div class="float-wrap">
+        <div class="float-layer" id="floatLayer">
+          <!-- RetailProGlobal (with image) -->
+          <a class="float-icon" style="left:8%; top:48%" target="_blank" rel="noopener" href="https://tycoon-x32.github.io/RetailGlobal.com/" title="RetailProGlobal">
+            <img alt="RetailProGlobal" src="https://th.bing.com/th/id/R.2dc436d4ec281bf39d85a81f4cdc45d6?rik=30K6WQcA1HV1sw&pid=ImgRaw&r=0" />
+            <small>RetailProGlobal</small>
+          </a>
+          <!-- OiLinkAfrica (with image) -->
+          <a class="float-icon" style="left:40%; top:18%" target="_blank" rel="noopener" href="https://tycoon-x32.github.io/OiLinkAfrica.co/" title="OiLinkAfrica">
+            <img alt="OiLinkAfrica" src="https://tse3.mm.bing.net/th/id/OIP.UgSdQAWlG9C1MyHJOBthvgHaHw?rs=1&pid=ImgDetMain&o=7&rm=3" />
+            <small>OiLinkAfrica</small>
+          </a>
+          <!-- TheLeeCompany hub (with image) -->
+          <a class="float-icon" style="left:72%; top:58%" target="_blank" rel="noopener" href="https://tycoon-x32.github.io/TheLeecompany-/" title="TheLeeCompany (hub)">
+            <img alt="TheLeeCompany" src="https://tse1.mm.bing.net/th/id/OIP.30ohaTTZNT17V3p8oZW4MgHaHa?w=1920&h=1920&rs=1&pid=ImgDetMain&o=7&rm=3" />
+            <small>TheLeeCompany</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (direct email, no Formspree) -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact">
+        <article class="card">
+          <h3>Work With Me</h3>
+          <p class="muted">Fastest way? Email me directly. I respond to serious requests with scope, timeline, and budget.</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap">
+            <a class="btn shine" href="mailto:leemessi63@gmail.com?subject=Work%20with%20Lee&body=Hi%20Lee%2C%20I%27m%20interested%20in%3A%20%5BAviation%2FWeb%2FConsulting%2FReal%20Estate%5D.%20Budget%3A%20%5B%5D.%20Timeline%3A%20%5B%5D.%20Details%3A%20%5B%5D.">Email Lee — leemessi63@gmail.com</a>
+            <a class="btn ghost" href="https://tycoon-x32.github.io/TheLeecompany-/" target="_blank" rel="noopener">Browse My Hub</a>
+          </div>
+        </article>
+        <aside class="card">
+          <h3>Direct</h3>
+          <p class="muted">DMs open. Prefer email for scope & deals.</p>
+          <p><a class="btn ghost" href="https://instagram.com/tycoon_x32" target="_blank" rel="noopener">Instagram @tycoon_x32</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+      <div>© <span id="year"></span> LEE — Built with precision. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const hamb = document.getElementById('hamburger');
+    const panel = document.getElementById('mobileMenu');
+    hamb.addEventListener('click', ()=>{
+      const open = hamb.classList.toggle('active');
+      panel.style.display = open ? 'block' : 'none';
+      hamb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Cursor glow follow (no image background used)
+    const glowWrap = document.getElementById('cursorGlow');
+    const dot = document.createElement('div');
+    dot.style.position='absolute';
+    dot.style.width='40vmax';
+    dot.style.height='40vmax';
+    dot.style.borderRadius='50%';
+    dot.style.background='radial-gradient(circle, rgba(212,175,55,.15) 0%, rgba(212,175,55,0) 60%)';
+    dot.style.filter='blur(40px)';
+    dot.style.transform='translate(-50%,-50%)';
+    glowWrap.appendChild(dot);
+    window.addEventListener('pointermove', (e)=>{
+      dot.style.left = e.clientX+'px';
+      dot.style.top  = e.clientY+'px';
+    });
+
+    // Simple tilt on hover for elements with .tilt
+    document.querySelectorAll('.tilt').forEach((el)=>{
+      let rect;
+      el.addEventListener('mouseenter', ()=>{ rect = el.getBoundingClientRect(); });
+      el.addEventListener('mousemove', (e)=>{
+        const x = (e.clientX - rect.left) / rect.width - .5;
+        const y = (e.clientY - rect.top) / rect.height - .5;
+        el.style.transform = `rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateZ(0)`;
+      });
+      el.addEventListener('mouseleave', ()=>{ el.style.transform=''; });
+    });
+
+    // Floating icons animation
+    const floats = Array.from(document.querySelectorAll('.float-icon'));
+    const speeds = floats.map(()=> (Math.random()*0.6 + 0.4) * (Math.random()<.5? -1:1));
+    const offsets = floats.map(()=> Math.random()*360);
+    function animate(){
+      const t = performance.now()/1000;
+      floats.forEach((el, i)=>{
+        const amp = 10 + (i%3)*6; // amplitude px
+        const y = Math.sin(t* speeds[i] + offsets[i]) * amp;
+        el.style.transform = `translateY(${y.toFixed(2)}px)`;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // === Inline PWA manifest + SW (so you can keep a single HTML file) ===
+    (function inlinePWA(){
+      // Create Manifest as a Blob so you don't need a separate file
+      const manifest = {
+        name: 'Lee — Personal Brand',
+        short_name: 'Lee',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0a0b0d',
+        theme_color: '#0a0b0d',
+        orientation: 'portrait',
+        icons: [
+          { src: 'https://t4.ftcdn.net/jpg/04/87/30/47/360_F_487304779_BRF0UNfn5ZsqfEOfleq9E3O8I8ZKMNDG.jpg', sizes: '192x192', type: 'image/png' },
+          { src: 'https://t4.ftcdn.net/jpg/04/87/30/47/360_F_487304779_BRF0UNfn5ZsqfEOfleq9E3O8I8ZKMNDG.jpg', sizes: '512x512', type: 'image/png' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = manifestURL;
+      document.head.appendChild(link);
+
+      // Register a minimal service worker from a Blob
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          const CACHE_NAME = 'lee-hub-cache-v1';
+          const CORE = ['./'];
+          self.addEventListener('install', e=>{
+            e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', e=>{
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', e=>{
+            e.respondWith(
+              caches.match(e.request).then(r=> r || fetch(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], {type:'text/javascript'});
+        const swURL = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swURL).catch(console.warn);
+      }
+    })();
+  </script>
+</body>
+</html>
